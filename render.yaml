@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: 成绩统计-api
+    env: python
+    region: singapore
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false  # 手动在 Render 面板填写 Supabase 连接串
